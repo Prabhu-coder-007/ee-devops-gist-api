@@ -29,6 +29,19 @@ Automated tests are included to verify API behavior and error handling.
 
 Note: Tests use unittest.mock to ensure they are deterministic and do not hit GitHub API rate limits.
 
+### Test coverage
+
+| Test | Scenario | Expected response |
+|------|----------|-------------------|
+| `test_get_gists_success` | GitHub returns 200 with a list of gists | `200 OK` with gist list |
+| `test_user_not_found` | GitHub returns 404 (unknown username) | `404 Not Found` |
+| `test_github_rate_limit_returns_502` | GitHub returns 403 (rate limit exceeded) | `502 Bad Gateway` |
+| `test_github_unprocessable_entity_returns_502` | GitHub returns 422 (invalid request) | `502 Bad Gateway` |
+| `test_github_internal_server_error_returns_502` | GitHub returns 500 | `502 Bad Gateway` |
+| `test_github_service_unavailable_returns_502` | GitHub returns 503 | `502 Bad Gateway` |
+| `test_connection_timeout_returns_502` | Network request times out | `502 Bad Gateway` |
+| `test_connection_error_returns_502` | Network connection refused | `502 Bad Gateway` |
+
 
 ## 🛠 Design Decisions & Operability
 
